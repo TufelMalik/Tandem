@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Import/Export - Digital Curator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface": "#191c1e",
+              "inverse-surface": "#2d3133",
+              "on-primary-fixed-variant": "#403997",
+              "surface-container-highest": "#e0e3e5",
+              "secondary": "#674bb5",
+              "on-error": "#ffffff",
+              "primary-fixed-dim": "#c5c0ff",
+              "on-tertiary-fixed": "#311300",
+              "primary": "#24187c",
+              "primary-fixed": "#e3dfff",
+              "background": "#f7f9fb",
+              "on-background": "#191c1e",
+              "secondary-container": "#ab8ffe",
+              "on-surface-variant": "#474552",
+              "tertiary-container": "#6b3200",
+              "tertiary-fixed-dim": "#ffb787",
+              "on-tertiary": "#ffffff",
+              "secondary-fixed-dim": "#cebdff",
+              "outline-variant": "#c8c4d4",
+              "on-primary-container": "#aaa4ff",
+              "on-secondary-container": "#3f1e8c",
+              "on-tertiary-fixed-variant": "#713704",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-fixed": "#21005e",
+              "on-secondary": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-primary-fixed": "#130067",
+              "on-error-container": "#93000a",
+              "tertiary": "#4a2000",
+              "surface-dim": "#d8dadc",
+              "primary-container": "#3b3392",
+              "tertiary-fixed": "#ffdcc7",
+              "error": "#ba1a1a",
+              "secondary-fixed": "#e8ddff",
+              "inverse-primary": "#c5c0ff",
+              "on-secondary-fixed-variant": "#4f319c",
+              "surface-tint": "#5852b1",
+              "on-tertiary-container": "#ee9b62",
+              "surface-container-low": "#f2f4f6",
+              "on-primary": "#ffffff",
+              "surface-container-high": "#e6e8ea",
+              "surface-bright": "#f7f9fb",
+              "surface-variant": "#e0e3e5",
+              "outline": "#787583",
+              "inverse-on-surface": "#eff1f3",
+              "surface-container": "#eceef0",
+              "surface": "#f7f9fb"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        /* Neumorphic Modern Fusion Shadow Styles */
+        .neumorphic-flat {
+            background: #f7f9fb;
+            box-shadow: 16px 16px 32px #e4e6e8, -16px -16px 32px #ffffff;
+        }
+        .neumorphic-inset {
+            background: #f7f9fb;
+            box-shadow: inset 6px 6px 12px #e4e6e8, inset -6px -6px 12px #ffffff;
+        }
+        .neumorphic-button {
+            background: #f7f9fb;
+            box-shadow: 12px 12px 24px #e0e2e4, -12px -12px 24px #ffffff;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .neumorphic-button:active {
+            box-shadow: inset 8px 8px 16px #e0e2e4, inset -8px -8px 16px #ffffff;
+            transform: scale(0.97);
+        }
+        .neumorphic-nav-active {
+            background: #eeefff;
+            box-shadow: inset 4px 4px 8px #d1d4f0, inset -4px -4px 8px #ffffff;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-surface/80 backdrop-blur-xl flex justify-between items-center px-6 h-16 border-b border-outline-variant/10">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-indigo-900 cursor-pointer p-2 hover:bg-surface-container-high transition-all rounded-xl">menu</span>
+<h1 class="text-xl font-extrabold tracking-tight text-indigo-950 font-headline">Digital Curator</h1>
+</div>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+<img alt="Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtuScrtIHy7PLgZuvMFUjJTjKFxXlqnhraZgngeV3dZty6oDIrzLPe2NJmz4tuoURiktl6ZM94mY0Q5WYSdCMoYWh1MQrpjtqCgkWczpdHGbvihlhp-sjIStJO9snTQS3tcXefFc-rp7QjZHbgqcopEDm_LfPIasj1nRytKDAv9qyl_2Cz_v2vI578cTqtau0jIjHdpYBiTKYFTJfoalxvxaGYb0GS3NGndhopWxgOgYocRgViJKGCekd-VCLmRpizyjX1EttzJdW_"/>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 mt-20 mb-32 px-6 max-w-lg mx-auto w-full">
+<!-- Header Section -->
+<header class="mb-10">
+<span class="text-[10px] uppercase tracking-[0.2em] font-black text-indigo-600 mb-2 block">Data Management</span>
+<h2 class="text-4xl font-black tracking-tight text-on-surface leading-none">Import/Export</h2>
+<p class="text-on-surface-variant/70 text-sm mt-3 leading-relaxed">Synchronize your editorial intentions across platforms with tactile precision.</p>
+</header>
+<!-- Tactile Grid for Main Actions -->
+<div class="grid grid-cols-1 gap-10 mb-14">
+<!-- Import Button -->
+<button class="neumorphic-button group flex flex-col items-center justify-center p-12 rounded-[3rem] w-full text-center">
+<div class="w-20 h-20 rounded-[2rem] bg-indigo-50/50 flex items-center justify-center mb-6 neumorphic-inset">
+<span class="material-symbols-outlined text-4xl text-indigo-700" style="font-variation-settings: 'FILL' 1;">download</span>
+</div>
+<h3 class="text-xl font-extrabold text-indigo-950 tracking-tight">Import Tasks</h3>
+<p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mt-2">Accept External Data</p>
+</button>
+<!-- Export Button -->
+<button class="neumorphic-button group flex flex-col items-center justify-center p-12 rounded-[3rem] w-full text-center">
+<div class="w-20 h-20 rounded-[2rem] bg-secondary-fixed/30 flex items-center justify-center mb-6 neumorphic-inset">
+<span class="material-symbols-outlined text-4xl text-secondary" style="font-variation-settings: 'FILL' 1;">upload</span>
+</div>
+<h3 class="text-xl font-extrabold text-indigo-950 tracking-tight">Export Tasks</h3>
+<p class="text-[10px] uppercase tracking-[0.15em] font-bold text-slate-400 mt-2">Package for Delivery</p>
+</button>
+</div>
+<!-- Recent Syncs Section -->
+<section class="mt-12">
+<div class="flex justify-between items-end mb-8">
+<h4 class="text-[11px] uppercase tracking-[0.2em] font-black text-on-surface-variant/60">Recent Syncs</h4>
+<span class="text-[10px] font-bold text-indigo-600 hover:opacity-70 transition-opacity cursor-pointer">View Log</span>
+</div>
+<div class="space-y-6">
+<!-- Sync Item 1 -->
+<div class="neumorphic-flat p-6 rounded-[2rem] flex items-center gap-5 transition-transform hover:scale-[1.01]">
+<div class="w-12 h-12 rounded-2xl neumorphic-inset flex items-center justify-center">
+<span class="material-symbols-outlined text-indigo-600 text-2xl" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-0.5">
+<p class="text-base font-bold text-indigo-950">iCal Integration</p>
+<span class="text-[10px] font-black text-slate-400">14:02 PM</span>
+</div>
+<p class="text-xs text-on-surface-variant/60">12 items updated successfully</p>
+</div>
+</div>
+<!-- Sync Item 2 -->
+<div class="neumorphic-flat p-6 rounded-[2rem] flex items-center gap-5 transition-transform hover:scale-[1.01]">
+<div class="w-12 h-12 rounded-2xl neumorphic-inset flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">backup</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-0.5">
+<p class="text-base font-bold text-indigo-950">CSV Manifest</p>
+<span class="text-[10px] font-black text-slate-400 uppercase">Yesterday</span>
+</div>
+<p class="text-xs text-on-surface-variant/60">Full library export archive</p>
+</div>
+</div>
+<!-- Sync Item 3 -->
+<div class="neumorphic-flat p-6 rounded-[2rem] flex items-center gap-5 opacity-60">
+<div class="w-12 h-12 rounded-2xl neumorphic-inset flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-400 text-2xl">sync_disabled</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-0.5">
+<p class="text-base font-bold text-indigo-950">JSON Sync</p>
+<span class="text-[10px] font-black text-slate-400 uppercase">Oct 12</span>
+</div>
+<p class="text-xs text-on-surface-variant/60">Connection timed out</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Informational Card -->
+<div class="mt-14 p-8 neumorphic-inset rounded-[2.5rem]">
+<div class="flex items-center gap-3 mb-3">
+<span class="material-symbols-outlined text-tertiary text-lg">security</span>
+<p class="text-[11px] font-black uppercase tracking-[0.15em] text-tertiary">Privacy Shield</p>
+</div>
+<p class="text-sm text-on-surface-variant/80 leading-relaxed">Your data is curated locally. Exporting creates an encrypted package only readable by compatible Curator frameworks.</p>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-8 pt-4 bg-surface/80 backdrop-blur-2xl border-t border-outline-variant/10 rounded-t-[2.5rem]">
+<div class="flex flex-col items-center justify-center text-slate-400 px-6 py-3 hover:text-indigo-600 transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-[10px] uppercase tracking-[0.1em] font-black">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 px-6 py-3 hover:text-indigo-600 transition-all cursor-pointer">
+<span class="material-symbols-outlined mb-1 text-[28px]">calendar_today</span>
+<span class="text-[10px] uppercase tracking-[0.1em] font-black">Calendar</span>
+</div>
+<div class="flex flex-col items-center justify-center neumorphic-nav-active text-indigo-700 rounded-[1.25rem] px-8 py-3 transition-all duration-300">
+<span class="material-symbols-outlined mb-1 text-[28px]" style="font-variation-settings: 'FILL' 1;">sync</span>
+<span class="text-[10px] uppercase tracking-[0.1em] font-black">Sync</span>
+</div>
+</nav>
+</body></html>

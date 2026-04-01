@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Intentions - Edit Task (Neumorphism)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#e0e5ec",
+                        "primary": "#4a47a3",
+                        "secondary": "#7e67b5",
+                        "on-surface": "#2d3436",
+                        "on-surface-variant": "#636e72"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Neumorphism Base Styles */
+        .nm-flat {
+            background: #e0e5ec;
+            box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+        }
+        .nm-inset {
+            background: #e0e5ec;
+            box-shadow: inset 6px 6px 12px #b8bec7, inset -6px -6px 12px #ffffff;
+        }
+        .nm-concave {
+            background: linear-gradient(145deg, #f0f4f8, #cacfd4);
+            box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+        }
+        .nm-convex {
+            background: linear-gradient(145deg, #cacfd4, #f0f4f8);
+            box-shadow: 9px 9px 16px rgb(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5);
+        }
+        
+        /* Active State / Selected State */
+        .nm-pressed-violet {
+            background: #e0e5ec;
+            box-shadow: inset 4px 4px 8px #b8bec7, inset -4px -4px 8px #ffffff;
+            border: 2px solid #7e67b5;
+        }
+
+        .nm-button-primary {
+            background: linear-gradient(145deg, #504cae, #434093);
+            box-shadow: 6px 6px 12px #b8bec7, -6px -6px 12px #ffffff;
+        }
+        .nm-button-primary:active {
+            box-shadow: inset 4px 4px 8px #3b3982, inset -4px -4px 8px #5955c4;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0e5ec;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b8bec7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-secondary/30 min-h-screen flex overflow-hidden">
+<!-- NavigationDrawer (The Shell) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col p-8 gap-2 w-72 z-40 bg-background border-r border-white/20">
+<div class="mb-12 px-4 flex items-center gap-3">
+<div class="w-10 h-10 nm-convex rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary font-bold">auto_awesome</span>
+</div>
+<span class="text-xl font-bold text-primary font-headline tracking-tight">Curator</span>
+</div>
+<nav class="flex flex-col gap-6">
+<!-- Active: Tasks -->
+<a class="flex items-center gap-4 nm-pressed-violet rounded-xl p-4 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-primary" data-icon="task_alt">task_alt</span>
+<span class="font-['Inter'] text-sm font-semibold text-primary">Tasks</span>
+</a>
+<!-- Inactive: Calendar -->
+<a class="flex items-center gap-4 text-on-surface-variant p-4 rounded-xl hover:nm-flat transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-['Inter'] text-sm font-medium">Calendar</span>
+</a>
+</nav>
+<div class="mt-auto px-2 pb-4">
+<div class="p-4 nm-flat rounded-2xl flex items-center gap-3">
+<div class="w-10 h-10 rounded-full nm-convex border-2 border-white/50 flex items-center justify-center text-primary font-bold">JD</div>
+<div>
+<p class="text-sm font-bold">Julianne Deau</p>
+<p class="text-[0.65rem] uppercase tracking-wider text-on-surface-variant font-bold">Premium Curator</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-72 flex h-screen">
+<!-- Left Pane: Task List -->
+<section class="w-[420px] bg-background border-r border-white/20 flex flex-col">
+<header class="px-10 pt-16 pb-8">
+<h1 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface">Intentions</h1>
+<p class="text-on-surface-variant text-sm mt-2 font-medium">Focus on what matters today.</p>
+</header>
+<div class="flex-1 overflow-y-auto px-8 pb-32 space-y-6">
+<!-- Task Card: Active -->
+<div class="p-6 rounded-2xl nm-pressed-violet cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[0.65rem] font-black uppercase tracking-widest text-secondary">Editorial</span>
+<span class="material-symbols-outlined text-sm text-secondary" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<h3 class="font-headline font-bold text-on-surface leading-snug">Revise Brand Strategy for Curator V2</h3>
+<div class="mt-4 flex items-center gap-4">
+<div class="flex items-center gap-2 text-[0.7rem] font-bold text-secondary">
+<span class="material-symbols-outlined text-xs" data-icon="schedule">schedule</span>
+<span>4:00 PM</span>
+</div>
+</div>
+</div>
+<!-- Task Card: Standard -->
+<div class="p-6 rounded-2xl nm-flat hover:nm-convex transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant">Design</span>
+</div>
+<h3 class="font-headline font-semibold text-on-surface leading-snug">Prepare moodboard for client presentation</h3>
+<div class="mt-4 flex items-center gap-2 text-[0.7rem] font-bold text-on-surface-variant/70">
+<span class="material-symbols-outlined text-xs" data-icon="event">event</span>
+<span>Tomorrow</span>
+</div>
+</div>
+<!-- Task Card: Standard -->
+<div class="p-6 rounded-2xl nm-flat hover:nm-convex transition-all cursor-pointer">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[0.65rem] font-black uppercase tracking-widest text-on-surface-variant">Life</span>
+</div>
+<h3 class="font-headline font-semibold text-on-surface leading-snug">Daily reflective journaling</h3>
+<div class="mt-4 flex items-center gap-2 text-[0.7rem] font-bold text-on-surface-variant/70">
+<span class="material-symbols-outlined text-xs" data-icon="done_all">done_all</span>
+<span>8:00 PM</span>
+</div>
+</div>
+<!-- Task Card: Complete -->
+<div class="p-6 rounded-2xl opacity-50 bg-background/50 border border-white/20">
+<h3 class="font-headline font-medium text-on-surface line-through decoration-primary decoration-2">Morning meditation session</h3>
+<p class="text-[0.6rem] font-black tracking-widest mt-3 text-on-surface-variant">COMPLETED</p>
+</div>
+</div>
+</section>
+<!-- Right Pane: Workspace -->
+<section class="flex-1 bg-background relative overflow-y-auto">
+<div class="max-w-4xl mx-auto px-16 py-16 space-y-12">
+<!-- Header Controls -->
+<div class="flex justify-between items-center">
+<button class="w-12 h-12 rounded-full nm-convex flex items-center justify-center hover:nm-flat transition-all">
+<span class="material-symbols-outlined text-on-surface" data-icon="arrow_back">arrow_back</span>
+</button>
+<div class="flex gap-6 items-center">
+<button class="text-on-surface-variant font-bold text-xs uppercase tracking-widest hover:text-red-500 transition-colors">Discard Changes</button>
+<button class="px-8 py-3 rounded-xl nm-button-primary text-white font-bold text-sm tracking-wide flex items-center gap-2">
+<span class="material-symbols-outlined text-lg" data-icon="save">save</span>
+                        Save Intention
+                    </button>
+</div>
+</div>
+<!-- Editor Title -->
+<div class="space-y-8">
+<div class="space-y-3">
+<label class="text-[0.65rem] uppercase tracking-[0.2em] font-black text-on-surface-variant/60 ml-1">Task Title</label>
+<div class="nm-inset p-6 rounded-2xl">
+<input class="w-full bg-transparent border-none p-0 text-3xl font-extrabold tracking-tight text-primary focus:ring-0 placeholder:text-on-surface-variant/30" placeholder="What is your focus?" type="text" value="Quarterly Brand Review"/>
+</div>
+</div>
+<div class="flex flex-wrap gap-6">
+<div class="nm-flat px-6 py-4 rounded-2xl flex items-center gap-4 cursor-pointer hover:nm-convex transition-all">
+<div class="w-10 h-10 nm-inset rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="calendar_month">calendar_month</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[0.6rem] uppercase font-black tracking-widest text-on-surface-variant/60">Due Date</span>
+<span class="text-sm font-bold">Oct 24, 2023</span>
+</div>
+</div>
+<div class="nm-flat px-6 py-4 rounded-2xl flex items-center gap-4 cursor-pointer hover:nm-convex transition-all">
+<div class="w-10 h-10 nm-inset rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="schedule">schedule</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[0.6rem] uppercase font-black tracking-widest text-on-surface-variant/60">Time</span>
+<span class="text-sm font-bold">10:30 AM</span>
+</div>
+</div>
+<div class="nm-flat px-6 py-4 rounded-2xl flex items-center gap-4 cursor-pointer hover:nm-convex transition-all">
+<div class="w-10 h-10 nm-inset rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="label">label</span>
+</div>
+<div class="flex flex-col">
+<span class="text-[0.6rem] uppercase font-black tracking-widest text-on-surface-variant/60">Category</span>
+<span class="text-sm font-bold">Editorial Strategy</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Two Column Content -->
+<div class="grid grid-cols-12 gap-12">
+<div class="col-span-7 space-y-10">
+<!-- Description -->
+<div class="space-y-4">
+<label class="text-[0.65rem] uppercase tracking-[0.2em] font-black text-on-surface-variant/60 ml-1">Description/Notes &amp; Context</label>
+<div class="nm-inset p-8 rounded-3xl">
+<textarea class="w-full bg-transparent border-none p-0 text-on-surface-variant font-medium leading-relaxed focus:ring-0 min-h-[160px]" placeholder="Add editorial details...">Deep dive into the visual identity evolution for the upcoming year. Focus on the 'Ethereal' theme transition. We need to emphasize the whitespace and the editorial nature of the typography.</textarea>
+</div>
+</div>
+<!-- Steps -->
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<label class="text-[0.65rem] uppercase tracking-[0.2em] font-black text-on-surface-variant/60 ml-1">Execution Steps</label>
+<button class="px-4 py-2 nm-convex rounded-lg text-primary text-[0.65rem] font-black uppercase tracking-widest">+ Add New</button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-5 p-4 rounded-xl hover:nm-inset transition-all cursor-pointer group">
+<div class="w-7 h-7 nm-flat rounded-lg border border-white/40 flex items-center justify-center transition-all group-hover:nm-inset">
+<div class="w-2.5 h-2.5 rounded-full bg-primary opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+<span class="text-sm font-bold text-on-surface-variant">Review logo spacing</span>
+</div>
+<div class="flex items-center gap-5 p-4 nm-inset rounded-xl">
+<div class="w-7 h-7 nm-button-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[14px]" data-icon="check" style="font-variation-settings: 'wght' 900;">check</span>
+</div>
+<span class="text-sm font-bold text-on-surface-variant/40 line-through">Finalize color palette variants</span>
+</div>
+</div>
+</div>
+</div>
+<div class="col-span-5 space-y-10">
+<!-- Priority -->
+<div class="space-y-4">
+<label class="text-[0.65rem] uppercase tracking-[0.2em] font-black text-on-surface-variant/60 ml-1">Priority</label>
+<div class="flex p-2 rounded-2xl nm-inset">
+<button class="flex-1 py-3 rounded-xl text-[10px] font-black tracking-widest text-on-surface-variant uppercase transition-all" type="button">Low</button>
+<button class="flex-1 py-3 rounded-xl text-[10px] font-black tracking-widest nm-flat text-primary uppercase shadow-sm" type="button">Medium</button>
+<button class="flex-1 py-3 rounded-xl text-[10px] font-black tracking-widest text-on-surface-variant uppercase transition-all" type="button">High</button>
+</div>
+</div>
+<!-- Visual context -->
+<div class="space-y-4">
+<h4 class="text-sm font-bold text-on-surface">Inspiration</h4>
+<div class="p-4 nm-flat rounded-[2rem]">
+<div class="rounded-2xl overflow-hidden aspect-video relative group border-2 border-white/50">
+<img alt="abstract composition" class="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArb_URB6WDyeAT-r3JMZt0jcd_R0K-BoIiXB2tqfuB_TBahs14XKmMlb4tTGEPNj1rvWnyUJMJx6Icp9DJTcAHcrA3oyuI1Ovvgx0yu7rOD_J5aTp7HnwbXRH0mOZG-WRagzp8JkzMCqosvJMHeEiDN_OOlqqkwax6ku2zdvOhAsZUBv2aqdBTJuSF1oXEFrvkyWa1eisD5O6qE7u5HQJUudF4_cUTeaHU7lDPpMLs7-e4j5vw7wnnl9SELDnvokJ3oFQMLxjnrtlv"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white text-[0.65rem] font-black uppercase tracking-widest">Visual Direction</span>
+</div>
+</div>
+</div>
+</div>
+<!-- History -->
+<div class="p-8 nm-flat rounded-[2rem] space-y-6">
+<h4 class="text-[0.65rem] font-black text-secondary tracking-[0.2em] uppercase">Chronicle</h4>
+<div class="space-y-6">
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 rounded-full bg-secondary shadow-[0_0_8px_rgba(126,103,181,0.5)] mt-1.5"></div>
+<p class="text-[0.75rem] text-on-surface-variant font-medium leading-relaxed">
+<span class="font-bold text-on-surface">Created</span> by You<br/>
+<span class="opacity-50 font-bold text-[0.6rem]">OCT 24 • 09:12 AM</span>
+</p>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_rgba(74,71,163,0.5)] mt-1.5"></div>
+<p class="text-[0.75rem] text-on-surface-variant font-medium leading-relaxed">
+<span class="font-bold text-on-surface">Updated:</span> Priority set to Medium<br/>
+<span class="opacity-50 font-bold text-[0.6rem]">TODAY • 11:45 AM</span>
+</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-32"></div>
+</div>
+</section>
+</main>
+<!-- Floating Action Button -->
+<div class="fixed bottom-12 right-12 z-50">
+<button class="w-16 h-16 rounded-full nm-button-primary text-white shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-2xl font-bold" data-icon="add">add</span>
+</button>
+</div>
+</body></html>

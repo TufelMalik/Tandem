@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface": "#e0e5ec",
+              "on-surface": "#2d3436",
+              "on-surface-variant": "#636e72",
+              "primary": "#4a4ae2",
+              "primary-container": "#3b3bbd",
+              "error": "#d63031",
+              "outline-variant": "#b2bec3"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* High-end Neumorphism Styles */
+        .neu-flat {
+            background: #e0e5ec;
+            box-shadow: 9px 9px 16px rgb(163, 177, 198, 0.6), -9px -9px 16px rgba(255, 255, 255, 0.5);
+        }
+        .neu-pressed {
+            background: #e0e5ec;
+            box-shadow: inset 6px 6px 12px #bec3c9, inset -6px -6px 12px #ffffff;
+        }
+        .neu-button {
+            background: #e0e5ec;
+            box-shadow: 6px 6px 12px #bec3c9, -6px -6px 12px #ffffff;
+            transition: all 0.2s ease;
+        }
+        .neu-button:active {
+            box-shadow: inset 4px 4px 8px #bec3c9, inset -4px -4px 8px #ffffff;
+            transform: scale(0.98);
+        }
+        .neu-primary {
+            background: linear-gradient(145deg, #4f4fff, #4242cb);
+            box-shadow: 6px 6px 12px #bec3c9, -6px -6px 12px #ffffff;
+        }
+        .neu-nav {
+            background: #e0e5ec;
+            box-shadow: 0 -10px 20px rgba(163, 177, 198, 0.3);
+        }
+        body {
+            min-height: 100dvh;
+            background-color: #e0e5ec;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface pb-32">
+<header class="flex justify-between items-center w-full px-6 py-8 fixed top-0 z-50 bg-surface/90 backdrop-blur-md">
+<button class="w-12 h-12 flex items-center justify-center rounded-2xl neu-button">
+<span class="material-symbols-outlined text-on-surface" data-icon="menu">menu</span>
+</button>
+<h1 class="font-bold text-xl tracking-tight text-on-surface uppercase">Intentions</h1>
+<div class="w-12 h-12 rounded-full neu-button p-0.5 overflow-hidden">
+<img class="w-full h-full object-cover rounded-full" data-alt="portrait of a creative professional woman" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqbuVTjnZZmHvfRH2WabNEr7L_mHjrYaDMgBso3_zTt-YPoOp1QuqEIDwr4duXzPOe6xkySJm0lPZBx5huhUMx8GK8i6pyoBe4v6KHF7ulWfuMIGfiTF0yvD0XSEgdrTxIfgFh10ScevIV5birAWJuczzkcDGftO5oHwHOpWofaRcgcSWKAQI5_LTn9Zq5MEaQB1ZrTMkk6CE_sJn_LwnpLCinSNb8Gw_WkjLac-yZ5GmNN78bWLAgQMuGZz7RB3qBdRh_Hh9HVZeb"/>
+</div>
+</header>
+<main class="mt-28 px-6 space-y-10 max-w-md mx-auto">
+<section class="space-y-1">
+<h2 class="text-3xl font-black text-on-surface tracking-tight leading-tight">Refine Your<br/>Intention</h2>
+<p class="text-on-surface-variant text-[10px] font-bold tracking-[0.2em] opacity-50 uppercase">Editing Task #482</p>
+</section>
+<form class="space-y-8">
+<div class="space-y-3">
+<label class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant ml-2">Task Title</label>
+<input class="w-full border-none rounded-2xl px-6 py-5 text-lg font-semibold text-primary neu-pressed focus:ring-0 placeholder:text-outline-variant/50" placeholder="What is your focus?" type="text" value="Revise Brand Strategy for Curator V2"/>
+</div>
+<div class="space-y-3">
+<label class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant ml-2">Notes &amp; Context</label>
+<textarea class="w-full border-none rounded-2xl px-6 py-5 text-sm leading-relaxed text-on-surface-variant neu-pressed focus:ring-0 resize-none" placeholder="Deep dive into the nuances..." rows="4">The V2 rollout requires a shift from 'Utility' to 'Curation'. We need to emphasize the whitespace and the editorial nature of the typography. Review the palette from the high-fashion moodboards.</textarea>
+</div>
+<div class="grid grid-cols-2 gap-5">
+<div class="space-y-3">
+<label class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant ml-2">Due Date</label>
+<div class="flex items-center gap-3 rounded-2xl px-5 py-4 neu-pressed">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="calendar_today">calendar_today</span>
+<span class="text-xs font-bold text-on-surface">Oct 24, 4:00 PM</span>
+</div>
+</div>
+<div class="space-y-3">
+<label class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant ml-2">Category</label>
+<div class="flex items-center gap-3 rounded-2xl px-5 py-4 neu-pressed">
+<span class="material-symbols-outlined text-primary text-xl" data-icon="label">label</span>
+<span class="text-xs font-bold text-on-surface">Editorial Strategy</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<label class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant ml-2">Priority</label>
+<div class="flex p-2 rounded-2xl neu-pressed">
+<button class="flex-1 py-3 rounded-xl text-[10px] font-black tracking-widest text-on-surface-variant uppercase transition-all" type="button">Low</button>
+<button class="flex-1 py-3 rounded-xl text-[10px] font-black tracking-widest text-on-surface-variant uppercase transition-all" type="button">Medium</button>
+<button class="flex-1 py-3 rounded-xl text-[10px] font-black tracking-widest bg-surface neu-button text-primary uppercase" type="button">High</button>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center ml-2">
+<label class="text-[10px] font-bold uppercase tracking-[0.15em] text-on-surface-variant">Execution Steps</label>
+<button class="text-primary font-black text-[10px] tracking-widest flex items-center gap-1 uppercase" type="button">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span> Add Step
+                    </button>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4 neu-flat p-5 rounded-2xl">
+<div class="w-6 h-6 rounded-lg neu-button flex items-center justify-center bg-surface"></div>
+<span class="text-xs font-semibold text-on-surface">Audit current typography system</span>
+</div>
+<div class="flex items-center gap-4 neu-flat p-5 rounded-2xl opacity-60">
+<div class="w-6 h-6 rounded-lg neu-pressed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-sm font-bold" data-icon="check">check</span>
+</div>
+<span class="text-xs font-semibold text-on-surface-variant line-through">Define new color roles</span>
+</div>
+</div>
+</div>
+<div class="pt-4 space-y-6">
+<button class="w-full py-5 rounded-2xl neu-primary text-white font-black tracking-[0.2em] uppercase text-xs flex items-center justify-center gap-3" type="submit">
+<span class="material-symbols-outlined text-lg" data-icon="save">save</span>
+                    Save Intention
+                </button>
+<button class="w-full py-2 text-error font-black text-[10px] uppercase tracking-[0.3em] opacity-70 hover:opacity-100 transition-opacity" type="button">
+                    Discard Changes
+                </button>
+</div>
+</form>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-8 pb-10 pt-6 neu-nav rounded-t-[2.5rem]">
+<a class="flex flex-col items-center justify-center text-primary neu-pressed rounded-2xl px-8 py-3 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="task_alt" style="font-variation-settings: 'FILL' 1;">task_alt</span>
+<span class="text-[9px] font-black uppercase tracking-widest mt-1">Tasks</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-8 py-3 hover:opacity-70 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="text-[9px] font-black uppercase tracking-widest mt-1">Calendar</span>
+</a>
+</nav>
+</body></html>

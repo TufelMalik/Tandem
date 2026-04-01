@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "base": "#eef2f7", 
+                        "primary": "#4f46e5", 
+                        "secondary": "#7c3aed", 
+                        "accent": "#06b6d4", 
+                        "surface": "#eef2f7",
+                        "on-surface": "#1e1b4b", 
+                        "on-surface-variant": "#4338ca"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "1rem", "lg": "1.25rem", "xl": "1.75rem", "2xl": "2.25rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* High-End Neumorphic Styles */
+        .neu-flat {
+            background: #eef2f7;
+            box-shadow: 8px 8px 16px #c8d0d9, -8px -8px 16px #ffffff;
+        }
+        
+        .neu-pressed {
+            background: #eef2f7;
+            box-shadow: inset 6px 6px 12px #c8d0d9, inset -6px -6px 12px #ffffff;
+        }
+        
+        .neu-convex {
+            background: linear-gradient(145deg, #ffffff, #d6dee8);
+            box-shadow: 8px 8px 16px #c8d0d9, -8px -8px 16px #ffffff;
+        }
+
+        .neu-concave {
+            background: linear-gradient(145deg, #d6dee8, #ffffff);
+            box-shadow: 8px 8px 16px #c8d0d9, -8px -8px 16px #ffffff;
+        }
+
+        /* Subtle Inner Shadow for images/containers */
+        .neu-well {
+            box-shadow: inset 2px 2px 5px #c8d0d9, inset -2px -2px 5px #ffffff;
+        }
+
+        .task-ring {
+            box-shadow: 3px 3px 6px #c8d0d9, -3px -3px 6px #ffffff;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .task-ring.checked {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            box-shadow: 2px 2px 8px rgba(79, 70, 229, 0.4), inset 2px 2px 4px rgba(255,255,255,0.3);
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        body {
+            background-color: #eef2f7;
+            min-height: 100dvh;
+        }
+    </style>
+</head>
+<body class="bg-base font-body text-on-surface antialiased min-h-screen flex flex-col relative">
+<button class="fixed top-24 right-6 w-14 h-14 rounded-2xl neu-convex text-primary z-50 flex items-center justify-center transition-all active:scale-95 active:shadow-inner">
+<span class="material-symbols-outlined text-3xl font-bold">add</span>
+</button>
+<header class="sticky top-0 z-40 bg-base/60 backdrop-blur-xl">
+<div class="flex justify-between items-center px-6 w-full h-20">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary p-2.5 neu-flat rounded-full transition-all active:shadow-inner">search</button>
+<h1 class="font-headline tracking-tight text-lg font-extrabold text-on-surface/90">Digital Curator</h1>
+</div>
+<div class="flex items-center">
+<div class="p-1.5 neu-flat rounded-full">
+<img alt="User profile" class="w-8 h-8 rounded-full grayscale-[0.2]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5uxwmVNE_dHau4UB7AJRRRgbFfVDm2XZYWq-fpYk7lF3TVRvq084lV5H8ZGDbXLh1joPWK3uh1Kpi50MSsE5d4AaBKfp81yIqnEPjIVqRlXTAUXySszZFeGFNOLb5orPe_FKpMoeCvOZEE0TVmuMoae08_Bz2hYmnOdQlolzo9cEYXil6ngTRzWHJO3dyPmj5-UYFBZpQH5QxdtdWibBI6yl9PBjPoBnEkOdf6AI_n8vgqPbWo4044QZuKFO-HO51pPIDUiV8tXzm"/>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full pb-36">
+<section class="px-8 pt-8 pb-10">
+<div class="max-w-2xl mx-auto">
+<span class="label-sm uppercase tracking-[0.25em] text-primary/50 font-bold text-[10px]">Tuesday, Oct 24</span>
+<h2 class="font-headline text-5xl font-black leading-tight tracking-tighter mt-2 text-on-surface">Today's Intentions</h2>
+</div>
+</section>
+<div class="max-w-2xl mx-auto px-6 space-y-12">
+<!-- Today's Tasks Section -->
+<section class="neu-flat rounded-3xl p-3">
+<div class="px-6 py-5 flex items-center justify-between">
+<h4 class="text-[10px] uppercase tracking-[0.25em] font-black text-on-surface/40">Today's Tasks</h4>
+<nav class="flex gap-4">
+<button class="text-primary font-bold text-[10px] px-4 py-1.5 rounded-full neu-pressed uppercase tracking-widest">Today</button>
+</nav>
+</div>
+<div class="p-2 space-y-4">
+<div class="neu-flat rounded-2xl p-5 flex items-start gap-5 group cursor-pointer transition-all hover:translate-y-[-2px]">
+<div class="flex-shrink-0 mt-1">
+<div class="task-ring w-7 h-7 rounded-full flex items-center justify-center bg-base">
+<span class="material-symbols-outlined text-white text-[14px] opacity-0">check</span>
+</div>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-2 mb-1">
+<span class="bg-secondary/10 text-secondary text-[8px] font-black px-2 py-0.5 rounded uppercase tracking-widest">High</span>
+<h3 class="title-md font-bold text-on-surface">Curate Summer Portfolio</h3>
+</div>
+<p class="text-on-surface-variant/60 text-sm leading-relaxed font-medium">Select 12 key visual narratives for the exhibit.</p>
+</div>
+</div>
+<div class="neu-flat rounded-2xl p-5 flex items-center gap-5 group cursor-pointer transition-all hover:translate-y-[-2px]">
+<div class="flex-shrink-0">
+<div class="task-ring w-7 h-7 rounded-full bg-base"></div>
+</div>
+<div class="flex-grow">
+<h3 class="title-md font-bold text-on-surface">Typography Review</h3>
+<div class="flex items-center gap-1.5 mt-1.5 text-accent">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+<span class="text-[10px] font-bold uppercase tracking-[0.1em]">2:30 PM</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Upcoming Section -->
+<section class="neu-flat rounded-3xl p-3">
+<div class="px-6 py-5 flex items-center justify-between">
+<h4 class="text-[10px] uppercase tracking-[0.25em] font-black text-on-surface/40">Upcoming</h4>
+<button class="text-primary/60 font-bold text-[10px] uppercase tracking-widest hover:text-primary transition-colors">View All</button>
+</div>
+<div class="p-2">
+<div class="neu-pressed rounded-2xl p-5 flex flex-col gap-5">
+<div class="flex items-center gap-5">
+<div class="flex-shrink-0">
+<div class="task-ring w-8 h-8 rounded-full flex items-center justify-center checked">
+<span class="material-symbols-outlined text-white text-[18px] font-bold" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="title-md font-bold text-on-surface/30 line-through">Order Premium Linens</h3>
+<p class="text-[9px] font-black text-secondary/50 uppercase tracking-[0.2em] mt-0.5">Completed</p>
+</div>
+</div>
+<div class="w-full h-36 rounded-xl overflow-hidden p-1.5 neu-flat">
+<img class="w-full h-full object-cover rounded-lg saturate-[0.6] contrast-[1.05] brightness-[1.02]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiRtvpwcAOK7tJvLfu0OjY9YDOxcqaEYhvt5oa_P0JU4uNe0iHZPOVWBojknGcnJSVN5sBMqm3xHssqgF475HnK59mA0SIleuhbrLkDz9cux9uxfsDgwR9N6YsJN3ixO9aBrCON058qeMfn7gAeflJLr5aTKPiuDZiUNuRrLixsim3Oso1NKKVGWVbgfIP0ESgWjV_YltHj-vTd7eQQVTrg7Q6_Isaa87LC84AUdNArJq0Dm46Iv6UrKETIwb3IWu0yzBVX2w5qoG3"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Focus Flow Section -->
+<section class="neu-flat rounded-3xl p-3">
+<div class="px-6 py-5">
+<h4 class="text-[10px] uppercase tracking-[0.25em] font-black text-on-surface/40">Focus Flow</h4>
+</div>
+<div class="p-2 grid grid-cols-2 gap-5">
+<div class="neu-convex p-6 rounded-3xl flex flex-col items-center text-center group cursor-pointer active:shadow-inner transition-all hover:scale-[1.02]">
+<div class="w-12 h-12 neu-flat rounded-full flex items-center justify-center mb-4 text-secondary/80">
+<span class="material-symbols-outlined font-bold text-2xl">auto_awesome</span>
+</div>
+<h5 class="text-[11px] font-black text-on-surface uppercase tracking-wider">Review Notes</h5>
+<p class="text-[9px] text-secondary font-black uppercase mt-2 tracking-widest">10 Min</p>
+</div>
+<div class="neu-convex p-6 rounded-3xl flex flex-col items-center text-center group cursor-pointer active:shadow-inner transition-all hover:scale-[1.02]">
+<div class="w-12 h-12 neu-flat rounded-full flex items-center justify-center mb-4 text-accent/80">
+<span class="material-symbols-outlined font-bold text-2xl">water_drop</span>
+</div>
+<h5 class="text-[11px] font-black text-on-surface uppercase tracking-wider">Deep Work</h5>
+<p class="text-[9px] text-accent font-black uppercase mt-2 tracking-widest">45 Min</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 px-6 pb-8">
+<div class="bg-base/80 backdrop-blur-2xl w-full flex justify-around items-center py-4 neu-flat rounded-3xl border border-white/40">
+<div class="flex flex-col items-center justify-center px-6 py-2.5 neu-pressed rounded-2xl text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">format_list_bulleted</span>
+<span class="font-bold text-[8px] uppercase tracking-[0.2em] mt-1.5">Tasks</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface/40 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="font-bold text-[8px] uppercase tracking-[0.2em] mt-1.5">Calendar</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface/40 hover:text-accent transition-colors">
+<span class="material-symbols-outlined">adjust</span>
+<span class="font-bold text-[8px] uppercase tracking-[0.2em] mt-1.5">Focus</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface/40 hover:text-secondary transition-colors">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-bold text-[8px] uppercase tracking-[0.2em] mt-1.5">Settings</span>
+</div>
+</div>
+</nav>
+</body></html>
