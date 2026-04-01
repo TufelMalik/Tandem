@@ -1,14 +1,15 @@
 package com.techqquantum.tandem.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.foundation.shape.RoundedCornerShape
 
 // Ethereal Productivity Framework - "The Digital Curator"
 // Core Palette Specification
@@ -19,6 +20,7 @@ val CuratorOnPrimary = Color(0xFFFFFFFF)
 val CuratorSecondary = Color(0xFF2D4F1E) // Earthy Forest Green
 val CuratorTertiary = Color(0xFF4A2000)  // Burnt Sienna Accent
 val CuratorAccent = Color(0xFF06B6D4)    // Accent from HTML spec
+val CuratorLavender = Color(0xFFE3DFFF)
 val CuratorNeutral = Color(0xFFFFFFFF)
 
 // Surface Hierarchy (Tonal Depth)
@@ -69,6 +71,10 @@ private val DarkColorScheme = darkColorScheme(
     outlineVariant = Color(0xFF44474E).copy(alpha = 0.15f)
 )
 
+val PrimaryCtaBrush = Brush.linearGradient(listOf(CuratorPrimary, CuratorPrimaryContainer))
+
+val GhostBorderAlpha = 0.15f
+
 @Composable
 fun TandemTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
@@ -112,6 +118,11 @@ fun TandemTheme(
             fontSize = 18.sp,
             letterSpacing = 0.sp
         ),
+        titleSmall = TextStyle(
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 16.sp,
+            letterSpacing = 0.sp
+        ),
         bodyLarge = TextStyle(
             fontWeight = FontWeight.Normal,
             fontSize = 16.sp,
@@ -122,6 +133,22 @@ fun TandemTheme(
             fontSize = 14.sp, // 0.875rem
             letterSpacing = 0.25.sp,
             lineHeight = 20.sp
+        ),
+        bodySmall = TextStyle(
+            fontWeight = FontWeight.Medium,
+            fontSize = 12.sp,
+            letterSpacing = 0.15.sp,
+            lineHeight = 18.sp
+        ),
+        labelLarge = TextStyle(
+            fontWeight = FontWeight.Bold,
+            fontSize = 14.sp,
+            letterSpacing = 0.5.sp
+        ),
+        labelMedium = TextStyle(
+            fontWeight = FontWeight.Medium,
+            fontSize = 12.sp,
+            letterSpacing = 0.4.sp
         ),
         labelSmall = TextStyle(
             fontWeight = FontWeight.Medium,
@@ -135,10 +162,10 @@ fun TandemTheme(
         colorScheme = colorScheme,
         typography = typography,
         shapes = Shapes(
-            small = RoundedCornerShape(8.dp),
-            medium = RoundedCornerShape(12.dp), // md (0.75rem)
-            large = RoundedCornerShape(16.dp),  // lg (1rem)
-            extraLarge = RoundedCornerShape(24.dp) // xl (1.5rem)
+            small = RoundedCornerShape(10.dp),
+            medium = RoundedCornerShape(16.dp),
+            large = RoundedCornerShape(20.dp),
+            extraLarge = RoundedCornerShape(28.dp)
         ),
         content = content
     )

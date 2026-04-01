@@ -1,25 +1,29 @@
 package com.techqquantum.tandem.ui
 
-import androidx.compose.animation.*
-import androidx.compose.animation.core.*
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.scale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -55,39 +59,38 @@ fun TaskListPane(
     }
 
     Scaffold(
-        containerColor = MaterialTheme.colorScheme.surfaceVariant, // Mid-Ground background
+        containerColor = MaterialTheme.colorScheme.surfaceContainer,
         floatingActionButton = {
             Column(horizontalAlignment = Alignment.End) {
                 SmallFloatingActionButton(
                     onClick = { showImportDialog = true },
-                    containerColor = MaterialTheme.colorScheme.surface,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                     contentColor = MaterialTheme.colorScheme.primary,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = RoundedCornerShape(14.dp)
                 ) {
-                    Icon(Icons.Default.FileUpload, contentDescription = "Import Tasks")
+                    Icon(Icons.Default.FileUpload, contentDescription = "Import tasks")
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(14.dp))
                 LargeFloatingActionButton(
                     onClick = onAddTask,
-                    containerColor = MaterialTheme.colorScheme.primary,
+                    containerColor = Color.Transparent,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
-                    shape = CircleShape,
-                    modifier = Modifier.padding(bottom = 8.dp)
+                    shape = RoundedCornerShape(24.dp),
+                    modifier = Modifier
+                        .padding(end = 4.dp)
+                        .background(Color.Transparent)
                 ) {
                     Box(
                         modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.linearGradient(
-                                    colors = listOf(
-                                        MaterialTheme.colorScheme.primary,
-                                        MaterialTheme.colorScheme.primaryContainer
-                                    )
-                                )
-                            ),
+                            .background(PrimaryCtaBrush, RoundedCornerShape(24.dp))
+                            .padding(horizontal = 22.dp, vertical = 16.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Icon(Icons.Default.Add, contentDescription = "Add Task", modifier = Modifier.size(32.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Add, contentDescription = "Add task")
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Text("Create Task", style = MaterialTheme.typography.labelLarge)
+                        }
                     }
                 }
             }
@@ -96,7 +99,7 @@ fun TaskListPane(
         if (showImportDialog) {
             ImportDialog(
                 onDismiss = { showImportDialog = false },
-                onImport = { 
+                onImport = {
                     onImportTasks(it)
                     showImportDialog = false
                 }
@@ -107,69 +110,37 @@ fun TaskListPane(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
+                .padding(horizontal = 20.dp, vertical = 16.dp)
         ) {
-            // Editorial Header
-            Column(
-                modifier = Modifier
-                    .padding(horizontal = 32.dp, vertical = 48.dp)
-            ) {
-                Text(
-                    text = "Intentions",
-                    style = MaterialTheme.typography.displayMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = "Curate your flow",
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
+            HeaderBlock(onImport = { showImportDialog = true })
+            Spacer(modifier = Modifier.height(18.dp))
+            SearchAndFilters(
+                searchQuery = searchQuery,
+                onSearchChange = { searchQuery = it },
+                selectedFilter = selectedFilter,
+                onFilterSelected = { selectedFilter = it }
+            )
+            Spacer(modifier = Modifier.height(20.dp))
 
-            // Tonal Layering for Search
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 32.dp),
-                shape = RoundedCornerShape(16.dp),
-                color = MaterialTheme.colorScheme.surface, 
-                tonalElevation = 0.dp
-            ) {
-                TextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = { Text("Search your gallery...", color = MaterialTheme.colorScheme.outlineVariant) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = Color.Transparent,
-                        unfocusedContainerColor = Color.Transparent,
-                        focusedIndicatorColor = Color.Transparent,
-                        unfocusedIndicatorColor = Color.Transparent,
-                    ),
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) }
-                )
-            }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            // Task List Section
             Surface(
                 modifier = Modifier.fillMaxSize(),
-                shape = RoundedCornerShape(topStart = 40.dp, topEnd = 40.dp),
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f) 
+                shape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerLow,
+                tonalElevation = 0.dp
             ) {
                 if (filteredTasks.isEmpty()) {
                     EmptyTasksView(isSearching = searchQuery.isNotEmpty())
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(horizontal = 32.dp, vertical = 32.dp),
-                        verticalArrangement = Arrangement.spacedBy(24.dp) 
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 26.dp),
+                        verticalArrangement = Arrangement.spacedBy(18.dp)
                     ) {
-                        itemsIndexed(filteredTasks, key = { _, task -> task.id }) { index, task ->
-                            EtherealTaskItem(
+                        items(filteredTasks, key = { it.id }) { task ->
+                            AuraTaskCard(
                                 task = task,
-                                onClick = { onTaskClick(task) },
-                                onToggle = { onTaskToggle(task) }
+                                onToggle = { onTaskToggle(task) },
+                                onClick = { onTaskClick(task) }
                             )
                         }
                     }
@@ -180,75 +151,100 @@ fun TaskListPane(
 }
 
 @Composable
-fun EtherealTaskItem(
+private fun AuraTaskCard(
     task: Task,
-    onClick: () -> Unit,
-    onToggle: () -> Unit
+    onToggle: () -> Unit,
+    onClick: () -> Unit
 ) {
+    val ringProgress by animateFloatAsState(
+        targetValue = if (task.isCompleted) 1f else 0f,
+        animationSpec = spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow)
+    )
+    val cardColor = if (task.isCompleted) MaterialTheme.colorScheme.primary.copy(alpha = 0.06f) else MaterialTheme.colorScheme.surfaceContainerLowest
+
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
             .clickable(onClick = onClick),
-        color = MaterialTheme.colorScheme.surface,
-        shadowElevation = 0.dp 
+        shape = RoundedCornerShape(22.dp),
+        color = cardColor,
+        tonalElevation = 2.dp,
+        shadowElevation = 6.dp
     ) {
         Row(
-            modifier = Modifier.padding(24.dp),
+            modifier = Modifier.padding(horizontal = 18.dp, vertical = 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Surface(
-                onClick = onToggle,
-                modifier = Modifier.size(28.dp),
-                shape = CircleShape,
-                color = if (task.isCompleted) MaterialTheme.colorScheme.primary else Color.Transparent,
-                border = if (task.isCompleted) null else androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.primary)
+            Box(
+                modifier = Modifier
+                    .size(34.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.surface)
+                    .clickable(onClick = onToggle),
+                contentAlignment = Alignment.Center
             ) {
-                if (task.isCompleted) {
-                    Icon(
-                        Icons.Default.Check,
-                        contentDescription = "Completed",
-                        tint = Color(0xFFE3DFFF),
-                        modifier = Modifier.padding(6.dp).scale(0.8f)
-                    )
-                }
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .graphicsLayer {
+                            scaleX = 0.65f + (0.35f * ringProgress)
+                            scaleY = 0.65f + (0.35f * ringProgress)
+                            alpha = 0.3f + (0.7f * ringProgress)
+                        }
+                        .background(PrimaryCtaBrush, CircleShape)
+                )
+                Icon(
+                    Icons.Default.Check,
+                    contentDescription = "Completed",
+                    tint = CuratorLavender,
+                    modifier = Modifier.graphicsLayer(alpha = ringProgress)
+                )
             }
 
-            Spacer(modifier = Modifier.width(20.dp))
+            Spacer(modifier = Modifier.width(16.dp))
 
             Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = task.title,
-                    style = MaterialTheme.typography.titleLarge,
-                    color = if (task.isCompleted) MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f) else MaterialTheme.colorScheme.onSurface,
-                    textDecoration = if (task.isCompleted) TextDecoration.LineThrough else null
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (task.priority == Priority.HIGH) {
+                        Surface(
+                            color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.12f),
+                            shape = RoundedCornerShape(6.dp)
+                        ) {
+                            Text(
+                                text = "HIGH",
+                                style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.55.sp),
+                                color = MaterialTheme.colorScheme.tertiary,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                fontWeight = FontWeight.Black
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(10.dp))
+                    }
+                    Text(
+                        text = task.title,
+                        style = MaterialTheme.typography.titleLarge,
+                        color = if (task.isCompleted) MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f) else MaterialTheme.colorScheme.onSurface,
+                        textDecoration = if (task.isCompleted) TextDecoration.LineThrough else null
+                    )
+                }
                 if (task.description.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(6.dp))
                     Text(
                         text = task.description,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1
+                        color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.65f),
+                        maxLines = 2
                     )
                 }
             }
 
-            if (task.priority == Priority.HIGH) {
-                Surface(
-                    color = MaterialTheme.colorScheme.tertiary.copy(alpha = 0.1f),
-                    shape = RoundedCornerShape(4.dp)
-                ) {
-                    Text(
-                        "URGENT",
-                        style = MaterialTheme.typography.labelSmall.copy(
-                            letterSpacing = 0.05.sp,
-                            fontWeight = FontWeight.Black
-                        ),
-                        color = MaterialTheme.colorScheme.tertiary,
-                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
-                    )
-                }
-            }
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Icon(
+                Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = "Open",
+                tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.35f)
+            )
         }
     }
 }
@@ -261,15 +257,15 @@ fun EmptyTasksView(isSearching: Boolean) {
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
-                text = if (isSearching) "Nothing found." else "Gallery is empty.",
-                style = MaterialTheme.typography.displaySmall,
-                color = MaterialTheme.colorScheme.outlineVariant
+                text = if (isSearching) "No matches found" else "Gallery is quiet.",
+                style = MaterialTheme.typography.displayMedium,
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.25f)
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 "Curate your day with intention.",
                 style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.outlineVariant
+                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)
             )
         }
     }
@@ -308,7 +304,8 @@ fun ImportDialog(
             Button(
                 onClick = { if (jsonText.isNotBlank()) onImport(jsonText) },
                 enabled = jsonText.isNotBlank(),
-                shape = CircleShape
+                shape = CircleShape,
+                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary, contentColor = MaterialTheme.colorScheme.onPrimary)
             ) {
                 Text("Import")
             }
@@ -320,3 +317,99 @@ fun ImportDialog(
         }
     )
 }
+
+@Composable
+private fun HeaderBlock(onImport: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column {
+            Text(
+                text = "Today's Intentions",
+                style = MaterialTheme.typography.headlineLarge,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                text = "Digital Curator",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
+
+        AssistChip(
+            onClick = onImport,
+            leadingIcon = { Icon(Icons.Default.FilterList, contentDescription = null) },
+            label = { Text("Import") },
+            shape = RoundedCornerShape(16.dp),
+            colors = AssistChipDefaults.assistChipColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                labelColor = MaterialTheme.colorScheme.onSurface
+            )
+        )
+    }
+}
+
+@Composable
+private fun SearchAndFilters(
+    searchQuery: String,
+    onSearchChange: (String) -> Unit,
+    selectedFilter: TaskFilter,
+    onFilterSelected: (TaskFilter) -> Unit
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(28.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerLowest,
+        tonalElevation = 2.dp
+    ) {
+        Column(modifier = Modifier.padding(horizontal = 18.dp, vertical = 12.dp)) {
+            TextField(
+                value = searchQuery,
+                onValueChange = onSearchChange,
+                placeholder = { Text("Search your gallery...", color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f)) },
+                modifier = Modifier.fillMaxWidth(),
+                colors = TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    cursorColor = MaterialTheme.colorScheme.primary
+                ),
+                leadingIcon = { Icon(Icons.Default.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary) },
+                singleLine = true
+            )
+
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                TaskFilter.values().forEach { filter ->
+                    FilterPill(
+                        label = filter.name.lowercase().replaceFirstChar { it.uppercase() },
+                        selected = selectedFilter == filter,
+                        onClick = { onFilterSelected(filter) }
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FilterPill(label: String, selected: Boolean, onClick: () -> Unit) {
+    val bg = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f) else MaterialTheme.colorScheme.surfaceContainerLow
+    val content = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+    AssistChip(
+        onClick = onClick,
+        label = { Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold) },
+        colors = AssistChipDefaults.assistChipColors(
+            containerColor = bg,
+            labelColor = content
+        ),
+        border = null,
+        shape = RoundedCornerShape(14.dp)
+    )
+}
+
