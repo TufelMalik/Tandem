@@ -17,7 +17,7 @@ val CuratorPrimary = Color(0xFF24187C)
 val CuratorPrimaryContainer = Color(0xFF3B3392)
 val CuratorOnPrimary = Color(0xFFFFFFFF)
 
-val CuratorSecondary = Color(0xFF2D4F1E) // Earthy Forest Green
+val CuratorSecondary = Color(0xFF674BB5) // Purple Secondary from HTML spec
 val CuratorTertiary = Color(0xFF4A2000)  // Burnt Sienna Accent
 val CuratorAccent = Color(0xFF06B6D4)    // Accent from HTML spec
 val CuratorLavender = Color(0xFFE3DFFF)
